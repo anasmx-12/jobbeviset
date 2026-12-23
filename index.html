@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jobbeviset</title>
+<meta name="description" content="Jobbeviset visar vad du ska svara om underentreprenörer och bemanningsföretag när du begär ROT eller RUT, och sparar underlaget bakom svaret.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--carbon:light-dark(#24348c,#141c4d);--paper:light-dark(#fff,#1d2238);--copy:light-dark(#fff0a8,#4a4216);--ink:light-dark(#161a33,#eef0fb);--mut:light-dark(#545a78,#b3b9d6);--line:light-dark(#b9c0e2,#465089);--red:light-dark(#c4161f,#ff8a8a);--btn:light-dark(#24348c,#c3cbff);--btnt:light-dark(#fff,#141c4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--carbon);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:25px;line-height:1.1}h3{font-size:18px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:4px}
+button{cursor:pointer;border:1px solid var(--btn);background:none;color:var(--btn);padding:8px 16px;font-weight:600}
+button.main{background:var(--btn);color:var(--btnt)}
+input,select{width:100%;border:1px solid var(--line);background:var(--paper);padding:8px 10px}
+:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}header,.list,.rules,.acts,.copy button,#msg{display:none!important}.desk{display:block!important}}
+</style></head><body>
+<style>
+header{color:#fff;padding-block:26px 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.05}
+header p{max-width:54ch}
+</style>
+<header><div class="wrap"><h1>Jobbeviset</h1><p>Vem gjorde jobbet? Från 1 januari 2027 svarar du på det på heder och samvete varje gång du begär ROT eller RUT. Här får du rätt svar och beviset bakom det.</p></div></header>
+<style>
+.desk{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;align-items:stretch;padding-bottom:40px}
+.list{color:#fff;padding-right:18px}
+.list button{display:block;width:100%;text-align:left;color:#fff;border:0;border-top:1px solid #ffffff40;border-radius:0;padding:12px 10px;font-weight:500}
+.list button b{display:block;font-size:17px}
+.list button[aria-current=true]{background:#ffffff26}
+.list #new{border:1px solid #fff;border-radius:4px;margin-top:14px;text-align:center;font-weight:600}
+.list button[hidden]{display:none}
+.sample{font-size:14px;margin-top:14px;color:#dfe4ff}
+.form{background:var(--paper);padding:26px}
+.copy{background:var(--copy);padding:26px 24px}
+.head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+label span{display:block;font-size:14px;color:var(--mut);font-weight:500}
+.who{border-top:2px solid var(--line);padding:16px 0}
+.r1{display:grid;grid-template-columns:1.2fr 1.6fr 84px;gap:10px}
+.r2{display:grid;grid-template-columns:170px 1fr;gap:10px 18px;margin-top:12px;align-items:center}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:#24348c}
+.chk span{font-size:15px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stamp{display:inline-block;border:3px solid;border-radius:6px;padding:6px 14px;font-weight:700;font-size:22px;line-height:1.15;transform:rotate(-2deg);margin-bottom:20px}
+.stamp.no{color:var(--red)}
+.ans{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid;padding:8px 0}
+.ans b{font-size:38px;line-height:1}
+.copy ul{margin:8px 0 18px;padding-left:20px}.copy li{margin-bottom:6px}
+.copy h3{margin-top:18px}.copy button{width:100%;margin-top:10px}
+#msg{min-height:24px;font-size:15px;margin-top:8px}
+@media(max-width:1000px){.desk{grid-template-columns:minmax(0,1fr) 270px}.list{grid-column:1/-1;padding:0 0 16px}#jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+@media(max-width:680px){.desk{grid-template-columns:minmax(0,1fr)}.form,.copy{padding:22px 16px}.r1{grid-template-columns:1fr 84px}.r1 label:first-child{grid-column:1/-1}.r2{grid-template-columns:1fr}}
+@media(max-width:420px){.head{grid-template-columns:1fr}}
+</style>
+<main class="wrap desk">
+<nav class="list" aria-label="Jobb"><div id="jobs"></div><button id="new">Nytt jobb</button><button id="undo" hidden>Ångra borttagning</button><button id="clr">Töm alla jobb</button><button id="ex">Spara säkerhetskopia</button><button id="im">Läs in säkerhetskopia</button><input type="file" id="fi" accept=".json" hidden aria-label="Säkerhetskopia"><p class="sample">Jobben från start är påhittade exempel. Allt sparas bara i den här webbläsaren, så ta säkerhetskopior.</p></nav>
+<section class="form" id="form"></section>
+<aside class="copy" aria-live="polite"><div id="verdict"></div><button class="main" id="cp">Kopiera underlaget</button><button id="pr">Skriv ut eller spara som PDF</button><p id="msg" role="status"></p></aside>
+</main>
+<style>
+dialog{border:0;border-radius:22px;padding:24px;width:min(390px,92vw);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog label{display:block;margin-top:12px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt">Firmans bekräftelse</h2><p id="dp" style="margin-top:8px"></p>
+<label><span>Timmar som firman bekräftar</span><input id="dh" type="number" min="0" step="0.5" required></label>
+<label><span>Organisationsnummer</span><input id="do" required pattern="[0-9]{6}-?[0-9]{4}" title="Tio siffror" placeholder="Tio siffror"></label>
+<label><span>Vem hos firman bekräftade?</span><input id="dn" required></label>
+<div class="acts"><button class="main">Spara bekräftelsen</button><button type="button" id="dm">Kopiera meddelande</button><button type="button" id="dx">Stäng</button></div>
+<p id="dmsg" role="status" style="color:var(--mut);margin-top:10px;font-size:15px">Kopiera meddelandet och skicka det till firman. Skriv in svaret här och spara deras svar tillsammans med underlaget.</p></form></dialog>
+<style>
+.rules{background:var(--paper);padding-block:clamp(32px,5vw,60px)}
+.rules .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 36px;margin-top:24px}
+.rules a{color:var(--btn)}.rules .src{margin-top:28px;color:var(--mut);font-size:15px;max-width:75ch}
+</style>
+<section class="rules"><div class="wrap"><h2>Det här gäller</h2><div class="g">
+<div><h3>Två svar per begäran</h3><p>Ett om underentreprenörer och ett om bemanningsföretag. Båda är ja eller nej.</p></div>
+<div><h3>En liten insats räcker för ja</h3><p>Gjorde en annan firma bara en mindre del av arbetet ska svaret ändå vara ja.</p></div>
+<div><h3>Även jobb från december</h3><p>Reglerna gäller begäran som lämnas efter 31 december 2026, också när jobbet är gjort tidigare.</p></div>
+<div><h3>Spara underlaget länge</h3><p>Återkrav kan beslutas till slutet av sjätte året efter beskattningsåret, och det är du som ska kunna bevisa.</p></div>
+</div><p class="src">Du behöver inte lämna den andra firmans namn i begäran. Namn, nummer och avtal här är ditt eget underlag. Kontrollen av F-skatt gör du själv hos Skatteverket. Verktyget ersätter inte juridisk rådgivning. Källor: <a href="https://byggforetagen.se/2026/11/nya-regler-for-rotavdrag-och-personalliggare-2027/">Byggföretagen</a>, <a href="https://www.jurigo.se/artiklar/rot-rut-2027-nya-krav-foretag/">Jurigo</a>, <a href="https://hurbra.se/rot-rut-nya-kontroller-2027/">Hurbra</a>.</p></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='jobbeviset1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kinds={egen:'Egen personal',ue:'Underentreprenör',bem:'Bemanningsföretag'};
+const row=(k,n,h,x={})=>({k,n,h,org:'',f:false,a:false,by:'',...x});
+let S={cur:0,jobs:[
+{c:'Villa Björkbacken',t:'ROT',w:'Nytt badrum',paid:'2026-12-18',h:64,rows:[row('egen','Ali och Jonas',46),row('ue','Exempel El AB',18,{org:'000000-0001',f:true,a:true})]},
+{c:'Familjen Ek',t:'RUT',w:'Flyttstädning',paid:'2026-12-20',h:12,rows:[row('egen','Sara',6),row('bem','Exempel Bemanning AB',6,{org:'000000-0002',f:true,a:true,by:'Lena Prov'})]},
+{c:'Radhus 14',t:'ROT',w:'Målning av hall',paid:'',h:20,rows:[row('egen','Jonas',20)]}]};
+let gone=null,act=-1;
+const blank=()=>({c:'',t:'ROT',w:'',paid:'',h:'',rows:[row('egen','','')]});
+const today=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+const J=()=>S.jobs[S.cur];
+function check(j){
+  const m=[],sum=j.rows.reduce((a,r)=>a+num(r.h),0);
+  if(!j.c.trim())m.push('Fyll i kunden.');
+  if(!j.paid)m.push('Kunden har inte betalat än.');
+  else if(j.paid>today())m.push('Betaldatumet ligger i framtiden.');
+  if(!j.rows.length)m.push('Ange vem som gjorde jobbet.');
+  if(!num(j.h))m.push('Fyll i jobbets timmar.');
+  else if(j.rows.length&&Math.abs(sum-num(j.h))>.01)m.push(`Timmarna stämmer inte: ${sum} fördelade av ${num(j.h)}.`);
+  for(const r of j.rows){
+    const n=r.n.trim()||kinds[r.k];
+    if(!r.n.trim())m.push(`Namn saknas på raden ${kinds[r.k].toLowerCase()}.`);
+    if(!num(r.h))m.push(`${n}: timmar saknas.`);
+    if(r.k==='egen')continue;
+    if(!/^\d{6}-?\d{4}$/.test(r.org.trim()))m.push(`${n}: organisationsnummer saknas.`);
+    if(!r.f)m.push(`${n}: F-skatt är inte kontrollerad.`);
+    if(!r.a)m.push(`${n}: avtal eller faktura är inte sparat.`);
+    if(!r.by)m.push(`${n}: har inte bekräftat timmarna.`);
+  }
+  return{m,ue:j.rows.some(r=>r.k==='ue'),bem:j.rows.some(r=>r.k==='bem')};
+}
+const yn=(j,b)=>j.rows.length?(b?'Ja':'Nej'):'–';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function side(){
+  $('jobs').innerHTML=S.jobs.map((j,i)=>{const n=check(j).m.length;return`<button data-job="${i}" aria-current="${i===S.cur}"><b>${esc(j.c||'Nytt jobb')}</b>${esc(j.t)}, ${n?n+' kvar att ordna':'klar att begära'}</button>`}).join('');
+  $('undo').hidden=!gone;
+  const j=J(),r=check(j);
+  $('verdict').innerHTML=`<div class="stamp ${r.m.length?'no':''}">${r.m.length?'Vänta med begäran':'Klar att begära'}</div>
+  <h3 style="margin:0 0 8px">Svara så här</h3><div class="ans"><span>Underentreprenörer</span><b>${yn(j,r.ue)}</b></div><div class="ans"><span>Bemanningsföretag</span><b>${yn(j,r.bem)}</b></div>
+  ${r.m.length?`<h3>Ordna först</h3><ul>${r.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p style="margin:14px 0">Timmarna går ihop och underlaget är komplett.</p>'}`;
+  save();
+}
+function form(){
+  const j=J(),f=(k,l,t,x='')=>`<label><span>${l}</span><input id="j-${k}" data-j="${k}" type="${t}" value="${esc(j[k])}" ${x}></label>`;
+  $('form').innerHTML=`<h2>Arbetsorder</h2><div class="head">${f('c','Kund','text')}${f('w','Arbete','text')}
+  <label><span>Avdrag</span><select id="j-t" data-j="t">${['ROT','RUT','Grön teknik'].map(t=>`<option ${t===j.t?'selected':''}>${t}</option>`).join('')}</select></label>
+  ${f('h','Timmar totalt','number','min="0" step="0.5"')}${f('paid','Kunden betalade','date')}</div>
+  <h3 style="margin-bottom:10px">Vem gjorde jobbet?</h3>
+  ${j.rows.map((r,i)=>`<div class="who"><div class="r1"><label><span>Typ</span><select id="r${i}-k" data-i="${i}" data-r="k">${Object.entries(kinds).map(([k,l])=>`<option value="${k}" ${k===r.k?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label><span>Namn</span><input id="r${i}-n" data-i="${i}" data-r="n" value="${esc(r.n)}"></label><label><span>Timmar</span><input id="r${i}-h" data-i="${i}" data-r="h" type="number" min="0" step="0.5" value="${esc(r.h)}"></label></div>
+  ${r.k==='egen'?'':`<div class="r2"><label><span>Organisationsnummer</span><input id="r${i}-org" data-i="${i}" data-r="org" value="${esc(r.org)}"></label><div>
+  <label class="chk"><input type="checkbox" id="r${i}-f" data-i="${i}" data-r="f" ${r.f?'checked':''}><span>F-skatt kontrollerad</span></label>
+  <label class="chk"><input type="checkbox" id="r${i}-a" data-i="${i}" data-r="a" ${r.a?'checked':''}><span>Avtal eller faktura sparat</span></label></div></div>
+  <p style="margin-top:6px"><b>${r.by?'Timmarna bekräftade av '+esc(r.by):'Timmarna är inte bekräftade'}</b></p>`}
+  <div class="acts">${r.k==='egen'?'':`<button data-conf="${i}">${r.by?'Bekräfta igen':'Hämta bekräftelse'}</button>`}<button data-del="${i}">Ta bort raden</button></div></div>`).join('')}
+  <div class="acts" style="border-top:2px solid var(--line);padding-top:16px"><button class="main" id="addr">Lägg till person eller firma</button><button id="delj">Ta bort jobbet</button></div>`;
+}
+const draw=()=>{form();side()};
+const valid=s=>s&&Array.isArray(s.jobs)&&s.jobs.length&&s.jobs.every(j=>j&&typeof j.c==='string'&&Array.isArray(j.rows)&&j.rows.every(r=>r&&Object.hasOwn(kinds,r.k)&&typeof r.n==='string'&&typeof r.org==='string'));
+$('fi').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!valid(s))throw 0;remember();S={cur:0,jobs:s.jobs};draw();$('msg').textContent='Jobben är inlästa.'}catch(x){$('msg').textContent='Filen gick inte att läsa.'}e.target.value=''});
+const remember=()=>{gone=JSON.stringify(S)};
+function edit(e){
+  gone=null;const d=e.target.dataset,v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(d.j){J()[d.j]=v;side()}
+  else if(d.r){const r=J().rows[d.i];r[d.r]=v;
+    const had=r.by;if(['h','k','org','n'].includes(d.r))r.by='';
+    if(d.r==='k'){draw();$(e.target.id)?.focus()}
+    else{if(had&&!r.by){const b=e.target.closest('.who').querySelector('p b');if(b)b.textContent='Timmarna är inte bekräftade'}side()}}
+}
+$('form').addEventListener('input',edit);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.job){S.cur=+d.job;$('msg').textContent='';draw()}
+  else if(b.id==='new'){gone=null;S.jobs.push({c:'',t:'ROT',w:'',paid:'',h:'',rows:[row('egen','','')]});S.cur=S.jobs.length-1;draw();$('j-c').focus()}
+  else if(b.id==='addr'){gone=null;J().rows.push(row('ue','',''));draw();$('r'+(J().rows.length-1)+'-n').focus()}
+  else if(d.del){remember();J().rows.splice(+d.del,1);draw()}
+  else if(b.id==='delj'){remember();S.jobs.splice(S.cur,1);if(!S.jobs.length)S.jobs.push({c:'',t:'ROT',w:'',paid:'',h:'',rows:[]});S.cur=0;draw()}
+  else if(b.id==='undo'){S=JSON.parse(gone);gone=null;draw()}
+  else if(d.conf){act=+d.conf;const r=J().rows[act];$('dp').textContent=`${J().w||'Jobbet'} hos ${J().c||'kunden'}. Gäller ${r.n||'er firma'}.`;$('dh').value=r.h;$('do').value=r.org;$('dn').value='';$('dlg').showModal()}
+  else if(b.id==='dx')$('dlg').close();
+  else if(b.id==='dm'){const j=J(),r=j.rows[act];navigator.clipboard.writeText(`Hej! Inför vår begäran om ${j.t} behöver jag er bekräftelse.\nArbete: ${j.w||''}\nTimmar enligt oss: ${r.h||'?'}\nSvara med antal timmar ni utförde, ert organisationsnummer och ditt namn. Tack!`).then(()=>$('dmsg').textContent='Meddelandet är kopierat.',()=>$('dmsg').textContent='Det gick inte att kopiera i den här webbläsaren.')}
+  else if(b.id==='pr')print();
+  else if(b.id==='ex'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='jobbeviset '+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  else if(b.id==='im')$('fi').click();
+  else if(b.id==='clr'){remember();S={cur:0,jobs:[blank()]};draw()}
+  else if(b.id==='cp')copy();
+});
+$('df').addEventListener('submit',e=>{e.preventDefault();gone=null;const r=J().rows[act];r.h=$('dh').value;r.org=$('do').value;r.by=$('dn').value.trim()+', '+today();$('dlg').close();draw()});
+async function copy(){
+  const j=J(),r=check(j);
+  const t=[`JOBBEVIS: ${j.c}`,`${j.t}, ${j.w}`,`Kunden betalade: ${j.paid||'inte än'}`,`Timmar totalt: ${j.h}`,'',`Underentreprenörer: ${yn(j,r.ue)}`,`Bemanningsföretag: ${yn(j,r.bem)}`,'',
+  ...j.rows.map(x=>`${kinds[x.k]}: ${x.n}, ${x.h} tim`+(x.k==='egen'?'':`, org.nr ${x.org||'saknas'}, F-skatt ${x.f?'kontrollerad':'ej kontrollerad'}, avtal/faktura ${x.a?'sparat':'saknas'}, ${x.by?'bekräftat av '+x.by:'ej bekräftat'}`)),
+  '',r.m.length?'Kvar att ordna:\n- '+r.m.join('\n- '):'Underlaget är komplett.'].join('\n');
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Kopierat. Klistra in det i kundens mapp.'}catch(e){$('msg').textContent='Det gick inte att kopiera i den här webbläsaren.'}
+}
+function start(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s)&&s.jobs[s.cur])S=s}catch(e){}draw()}
+start();
+}
+</script></body></html>
